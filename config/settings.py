@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
      "rest_framework",
     "drf_spectacular",
+    "apps.accounts",
 ]
 
 MIDDLEWARE = [
@@ -132,13 +133,12 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
-    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication",
+       "DEFAULT_AUTHENTICATION_CLASSES": [
+        "apps.common.authentication.UnauthenticatedSessionAuthentication",
     ],
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticated",
-    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "login": "5/min",
+    },
 }
 
 SPECTACULAR_SETTINGS = {
@@ -146,3 +146,5 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "Backend API hujjati. Frontend uchun yagona manba.",
     "VERSION": "1.0.0",
 }
+
+AUTH_USER_MODEL = "accounts.User"
